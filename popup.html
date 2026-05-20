@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="logo">⏱</span>
+      <span class="title">B站时间管理</span>
+    </div>
+
+    <div class="card timer-card">
+      <div class="card-label">今日剩余</div>
+      <div class="timer-display" id="remaining">--:--</div>
+      <div class="timer-bar-bg">
+        <div class="timer-bar-fill" id="timerBar"></div>
+      </div>
+      <div class="timer-detail" id="detail">已用 --:-- / 45:00</div>
+    </div>
+
+    <div class="card status-card">
+      <div class="card-label">当前页面</div>
+      <div class="status-row" id="pageStatus">
+        <span class="status-dot"></span>
+        <span class="status-text">--</span>
+      </div>
+    </div>
+
+    <div class="card whitelist-card">
+      <div class="card-label">白名单</div>
+      <ul class="whitelist" id="whitelist"></ul>
+      <div class="whitelist-add">
+        <input type="text" id="newWhitelist" placeholder="添加URL关键词…">
+        <button id="btnAdd">添加</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="btn-reset" id="btnReset">重置今日计时（测试用）</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

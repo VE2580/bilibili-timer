@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-size: 13px;
+}
+
+.container {
+  padding: 16px;
+}
+
+/* ====== Header ====== */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.logo {
+  font-size: 20px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ====== Card ====== */
+
+.card {
+  background: #16213e;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.card-label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+/* ====== Timer ====== */
+
+.timer-display {
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #4fc3f7;
+  letter-spacing: 1px;
+}
+
+.timer-display.warning {
+  color: #ffa726;
+}
+
+.timer-display.critical {
+  color: #ef5350;
+}
+
+.timer-bar-bg {
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  margin: 10px 0 6px;
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  background: #4fc3f7;
+  border-radius: 2px;
+  transition: width 1s linear;
+  min-width: 2px;
+}
+
+.timer-display.warning ~ .timer-bar-bg .timer-bar-fill {
+  background: #ffa726;
+}
+
+.timer-display.critical ~ .timer-bar-bg .timer-bar-fill {
+  background: #ef5350;
+}
+
+.timer-detail {
+  font-size: 11px;
+  color: #666;
+}
+
+/* ====== Status ====== */
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.green  { background: #66bb6a; }
+.status-dot.orange { background: #ffa726; animation: pulse 2s infinite; }
+.status-dot.red    { background: #ef5350; }
+.status-dot.gray   { background: #555; }
+
+.status-text {
+  font-size: 13px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ====== Whitelist ====== */
+
+.whitelist {
+  list-style: none;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.whitelist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.whitelist-url {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  margin-right: 8px;
+  color: #aaa;
+}
+
+.whitelist-remove {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.whitelist-remove:hover:not(:disabled) {
+  color: #ef5350;
+}
+
+.whitelist-remove:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.whitelist-add {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.whitelist-add input {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #e0e0e0;
+  font-size: 12px;
+  outline: none;
+}
+
+.whitelist-add input:focus {
+  border-color: #4fc3f7;
+}
+
+.whitelist-add button {
+  background: #4fc3f7;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ====== Footer ====== */
+
+.footer {
+  margin-top: 4px;
+  text-align: center;
+}
+
+.btn-reset {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.btn-reset:hover {
+  color: #ef5350;
+}
+
+/* ====== Scrollbar ====== */
+
+.whitelist::-webkit-scrollbar {
+  width: 4px;
+}
+
+.whitelist::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+}

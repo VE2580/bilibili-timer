@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "B站时间管理",
+  "version": "1.0",
+  "description": "白名单机制：网课页面不限时，其他B站页面每天限45分钟",
+  "permissions": ["storage", "alarms", "tabs"],
+  "host_permissions": ["*://*.bilibili.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.bilibili.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "B站时间管理"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
